@@ -8,7 +8,8 @@ const experiences = [
   {
     company: "Mercari Software Technology India",
     role: "iOS Engineer Intern",
-    period: "Jan 2026 – Jun 2026",
+    startDate: "Jan 2026",
+    endDate: "Present",
     logo: mercariLogo,
     highlights: [
       "Delivered an ASDD-kit internal AI plugin for the Yuyu Mercari iOS project, streamlining development and shortening dev cycles.",
@@ -21,7 +22,8 @@ const experiences = [
   {
     company: "RNGPlay",
     role: "Full Stack Development Intern",
-    period: "May 2025 – Jun 2025",
+    startDate: "May 2025",
+    endDate: "Jun 2025",
     logo: rngplayLogo,
     highlights: [
       "Built Spring Boot APIs for slot and cluster-matching games with RTP, wildcards, and simulation tools.",
@@ -31,7 +33,8 @@ const experiences = [
   {
     company: "Simpech",
     role: "Software Development Intern",
-    period: "Mar 2025 – Apr 2025",
+    startDate: "Mar 2025",
+    endDate: "Apr 2025",
     logo: simpechLogo,
     highlights: [
       "Built a Certificate Generator Dashboard micro-service for a Virtual Classroom platform.",
@@ -42,7 +45,8 @@ const experiences = [
   {
     company: "Rein Games Pvt Ltd",
     role: "Mobile Development Intern",
-    period: "Jun 2024 – Jul 2024",
+    startDate: "Jun 2024",
+    endDate: "Jul 2024",
     logo: reingamesLogo,
     highlights: [
       "Created the frontend for the Leads Management System on web and mobile using React Native CLI and Expo.",
@@ -50,6 +54,24 @@ const experiences = [
     ],
   },
 ];
+
+function getExperiencePeriod(job, now = new Date()) {
+  const start = new Date(`${job.startDate} 1`);
+  const isOngoing = job.endDate === "Present";
+  const end = isOngoing ? now : new Date(`${job.endDate} 1`);
+  const totalMonths = Math.max(
+    0,
+    (end.getFullYear() - start.getFullYear()) * 12 + end.getMonth() - start.getMonth()
+  );
+  const years = Math.floor(totalMonths / 12);
+  const months = totalMonths % 12;
+  const duration = [
+    years ? `${years} yr${years === 1 ? "" : "s"}` : null,
+    months ? `${months} mo${months === 1 ? "" : "s"}` : null,
+  ].filter(Boolean).join(" ") || "Less than a month";
+
+  return `${job.startDate} – ${job.endDate}${isOngoing ? ` · ${duration}` : ""}`;
+}
 
 function TimelineEntry({ job, align, index }) {
   return (
@@ -73,7 +95,7 @@ function TimelineEntry({ job, align, index }) {
       </div>
 
       <article className="timeline-entry-body">
-        <span className="timeline-period">{job.period}</span>
+        <span className="timeline-period">{getExperiencePeriod(job)}</span>
         <h3 className="timeline-role">{job.role}</h3>
         <h4 className="timeline-company">{job.company}</h4>
         <ul className="timeline-highlights">
