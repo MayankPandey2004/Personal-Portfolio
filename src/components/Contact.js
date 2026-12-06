@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import contactImg from "../assets/img/contact-img.svg";
-import emailjs from "emailjs-com";
+
+const WEB3FORMS_KEY = "YOUR_KEY_HERE"; // public by design
 
 const Contact = () => {
     const formInitialDetails = {
@@ -21,44 +22,38 @@ const Contact = () => {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        setButtonText("Sending...");
-
         const { firstName, lastName, email, phone, message } = formDetails;
-        
-        const templateParams = {
-            firstName: formDetails.firstName,
-            lastName: formDetails.lastName,
-            email: formDetails.email,
-            phone: formDetails.phone,
-            message: formDetails.message,
-        };
 
         if (!firstName || !lastName || !email || !phone || !message) {
             setStatus({ success: false, message: 'Please fill in all fields.' });
             return;
         }
-
-        const phoneRegex = /^\+?\d{10,15}$/; // Allows + and 10–15 digits
-        if (!phoneRegex.test(phone)) {
+        if (!/^\+?\d{10,15}$/.test(phone)) {
             setStatus({ success: false, message: 'Please enter a valid phone number (10–15 digits).' });
-            setButtonText("Send");
             return;
         }
 
+        setButtonText("Sending...");
         try {
-            await emailjs.send(
-                'service_utchrqq',
-                'template_2s41g5r',
-                templateParams,
-                'h1f1-LmEBA2Vb7rQh'
-            );
-            setButtonText("Send");
+            const res = await fetch("https://api.web3forms.com/submit", {
+                method: "POST",
+                headers: { "Content-Type": "application/json", Accept: "application/json" },
+                body: JSON.stringify({
+                    access_key: WEB3FORMS_KEY,
+                    subject: "Portfolio contact form",
+                    name: `${firstName} ${lastName}`,
+                    email, phone, message,
+                }),
+            });
+            const data = await res.json();
+            if (!data.success) throw new Error(data.message);
             setFormDetails(formInitialDetails);
             setStatus({ success: true, message: 'Message sent successfully!' });
-        } catch (error) {
-            console.error('EmailJS Error:', error);
+        } catch (err) {
+            console.error(err);
             setStatus({ success: false, message: 'Failed to send message. Try again.' });
         }
+        setButtonText("Send");
     };
 
     return (
