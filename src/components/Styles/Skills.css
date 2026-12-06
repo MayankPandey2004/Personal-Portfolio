@@ -21,7 +21,8 @@
   border-radius: 50%;
   filter: blur(60px);
   opacity: 0.3;
-  animation: pulse 4s ease-in-out infinite;
+  animation: pulse 4s ease-in-out infinite, backgroundDrift 12s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
 .bg-decoration-1 {
@@ -135,7 +136,21 @@
   transform: translateY(30px);
   animation: fadeInUp 0.6s ease-out forwards;
   overflow: hidden;
+  transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transform-style: preserve-3d;
 }
+
+.skill-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at var(--shine-x, 50%) var(--shine-y, 50%), rgba(255,255,255,.18), transparent 48%);
+  transition: opacity .25s ease;
+}
+.skill-card:hover::after { opacity: 1; }
 
 .skill-card::before {
   content: "";
@@ -157,7 +172,7 @@
 
 .skill-card:hover,
 .skill-card.hovered {
-  transform: translateY(-8px) scale(1.02);
+  transform: perspective(900px) translateY(-8px) rotateX(var(--tilt-x, 3deg)) rotateY(var(--tilt-y, -2deg)) scale(1.02);
   border-color: rgba(255, 255, 255, 0.3);
 }
 
@@ -181,6 +196,13 @@
 .skill-card:hover .skill-icon {
   transform: scale(1.1);
 }
+
+.skill-icon {
+  box-shadow: 0 10px 22px rgba(0, 0, 0, .28), inset 0 1px rgba(255,255,255,.22);
+  animation: iconFloat 4s ease-in-out infinite;
+}
+.skill-card:nth-child(3n) .skill-icon { animation-delay: -1.3s; }
+.skill-card:nth-child(3n + 1) .skill-icon { animation-delay: -2.6s; }
 
 .icon-emoji {
   font-size: 32px;
@@ -292,6 +314,22 @@
     transform: scale(1.1);
     opacity: 0.4;
   }
+}
+
+@keyframes backgroundDrift {
+  from { translate: 0 -12px; }
+  to { translate: 18px 24px; }
+}
+
+@keyframes iconFloat {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-decoration, .skill-icon { animation: none; }
+  .skill-card, .skill-icon { transition: none; }
+  .skill-card { animation: none; opacity: 1; transform: none; }
 }
 
 /* Responsive Design */

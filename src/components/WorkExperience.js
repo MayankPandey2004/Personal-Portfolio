@@ -3,11 +3,12 @@ import rngplayLogo from "../assets/img/rngplay-logo.png";
 import simpechLogo from "../assets/img/simpech-logo.png";
 import reingamesLogo from "../assets/img/reingames-logo.png";
 import "./Styles/WorkExperience.css";
+import { resetPointerEffects, updatePointerEffects } from "../utils/pointerEffects";
 
 const experiences = [
   {
     company: "Mercari Software Technology India",
-    role: "iOS Engineer Intern",
+    role: "Full Stack Engineer (Full-time)",
     startDate: "Jan 2026",
     endDate: "Present",
     logo: mercariLogo,
@@ -70,7 +71,7 @@ function getExperiencePeriod(job, now = new Date()) {
     months ? `${months} mo${months === 1 ? "" : "s"}` : null,
   ].filter(Boolean).join(" ") || "Less than a month";
 
-  return `${job.startDate} – ${job.endDate}${isOngoing ? ` · ${duration}` : ""}`;
+  return `${job.startDate} – ${job.endDate} · ${duration}`;
 }
 
 function TimelineEntry({ job, align, index }) {
@@ -94,7 +95,7 @@ function TimelineEntry({ job, align, index }) {
         </div>
       </div>
 
-      <article className="timeline-entry-body">
+      <article className="timeline-entry-body" onMouseMove={(event) => updatePointerEffects(event, 10)} onMouseLeave={resetPointerEffects}>
         <span className="timeline-period">{getExperiencePeriod(job)}</span>
         <h3 className="timeline-role">{job.role}</h3>
         <h4 className="timeline-company">{job.company}</h4>

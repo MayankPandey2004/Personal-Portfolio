@@ -4,6 +4,7 @@ import { Container, Row, Col } from 'react-bootstrap';
 import headerImg from '../assets/img/header-img.gif'
 import 'animate.css';
 import TrackVisibility from 'react-on-screen';
+import { resetPointerEffects, updatePointerEffects } from '../utils/pointerEffects';
 
 export default function Banner() {
     const [loopNum, setLoopNum] = useState(0);
@@ -68,7 +69,9 @@ export default function Banner() {
                         </TrackVisibility>
                     </Col>
                     <Col xs={12} md={6} xl={5}>
-                        <img src={headerImg} style={{ position: 'relative', bottom: 100 }} alt="Header-Image" />
+                        <div className="hero-object" onMouseMove={(event) => updatePointerEffects(event, 12)} onMouseLeave={resetPointerEffects}>
+                            <img src={headerImg} style={{ position: 'relative', bottom: 100 }} alt="Header-Image" />
+                        </div>
                     </Col>
                 </Row>
             </Container>

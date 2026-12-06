@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import "./Styles/Skills.css"
+import { resetPointerEffects, updatePointerEffects } from "../utils/pointerEffects";
 
 const Skills = () => {
     const [selectedCategory, setSelectedCategory] = useState("All")
@@ -257,7 +258,11 @@ const Skills = () => {
                             key={skill.name}
                             className={`skill-card ${hoveredSkill === skill.name ? "hovered" : ""}`}
                             onMouseEnter={() => setHoveredSkill(skill.name)}
-                            onMouseLeave={() => setHoveredSkill(null)}
+                            onMouseLeave={(event) => {
+                                resetPointerEffects(event);
+                                setHoveredSkill(null);
+                            }}
+                            onMouseMove={(event) => updatePointerEffects(event, 10)}
                             style={{
                                 animationDelay: `${index * 100}ms`,
                             }}

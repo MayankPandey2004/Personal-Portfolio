@@ -284,6 +284,19 @@ nav.navbar .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon {
 }
 .banner img {
   animation: updown 3s linear infinite;
+  filter: drop-shadow(0 24px 30px rgba(74, 47, 189, 0.2));
+  transition: filter .35s ease;
+}
+.hero-object {
+  position: relative;
+  perspective: 900px;
+  transform-style: preserve-3d;
+  transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform .16s ease-out;
+}
+.hero-object:hover img {
+  filter: drop-shadow(0 30px 38px rgba(170, 54, 124, 0.4));
+  animation-play-state: paused;
 }
 @keyframes updown {
     0% {
@@ -474,6 +487,22 @@ nav.navbar .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon {
 .contact img {
   width: 92%;
 }
+.contact-art {
+  position: relative;
+  transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transform-style: preserve-3d;
+  transition: transform .16s ease-out, filter .25s ease;
+}
+.contact-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(ellipse at var(--shine-x, 50%) var(--shine-y, 50%), rgba(255,255,255,.2), transparent 48%);
+  transition: opacity .25s ease;
+}
+.contact-art:hover::after { opacity: 1; }
 .contact h2 {
 	font-size: 45px;
 	font-weight: 700;
@@ -515,6 +544,8 @@ nav.navbar .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon {
   border-radius: 0;
   position: relative;
   transition: 0.3s ease-in-out;
+  box-shadow: 0 7px 0 rgba(25, 12, 49, .65), 0 14px 24px rgba(20, 10, 40, .25);
+  transform: translateY(0);
 }
 .contact form button span {
   z-index: 1;
@@ -522,6 +553,12 @@ nav.navbar .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon {
 }
 .contact form button:hover {
   color: #fff;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 0 rgba(25, 12, 49, .5), 0 20px 30px rgba(20, 10, 40, .32);
+}
+.contact form button:active {
+  transform: translateY(3px);
+  box-shadow: 0 3px 0 rgba(25, 12, 49, .65), 0 6px 12px rgba(20, 10, 40, .2);
 }
 .contact form button::before {
   content: "";
@@ -536,6 +573,11 @@ nav.navbar .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon {
 }
 .contact form button:hover::before {
   width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banner img, .hero-object, .contact-art, .contact form button { animation: none; transition: none; }
+  .hero-object, .contact-art { transform: none; }
 }
 
 /************ Footer Css ************/

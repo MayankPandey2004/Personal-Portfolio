@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import contactImg from "../assets/img/contact-img.svg";
+import { resetPointerEffects, updatePointerEffects } from "../utils/pointerEffects";
 
 const WEB3FORMS_KEY = "bd0d6d02-72df-43ed-bbdc-66028b8448b4"; // public by design
 
@@ -61,7 +62,9 @@ const Contact = () => {
             <Container>
                 <Row className="align-items-center">
                     <Col size={12} md={6}>
-                        <img src={contactImg} alt="Contact Us" />
+                        <div className="contact-art" onMouseMove={(event) => updatePointerEffects(event, 12)} onMouseLeave={resetPointerEffects}>
+                            <img src={contactImg} alt="Contact Us" />
+                        </div>
                     </Col>
                     <Col size={12} md={6}>
                         <div className="animate__animated animate__fadeIn">

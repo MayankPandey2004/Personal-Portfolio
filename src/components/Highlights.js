@@ -24,9 +24,9 @@ const highlights = [
         button: { text: "View Certificate", link: "https://learn.microsoft.com/api/credentials/share/en-gb/MayankPandey-6719/5B3CBFB01A7A3EE8?sharingId=4631F69937ADB8FB" },
       },
     {
-        title: "Top 10",
-        subtitle: "Hackathon Finalist",
-        description: "Recognized as one of the Top 10 finalists in the Code4Change 2.0 Hackathon at VIT for developing a Deadstock app that promotes sustainability by repurposing unused inventory through community exchange.",
+        title: "Hackathon Winner",
+        subtitle: "Yogen Kaigi Hackathon",
+        description: "Won at Yogen Kaigi, Mercari’s cross-functional innovation event where teams challenge assumptions, pitch bold concepts, and build working prototypes from initial ideas to final demos.",
         icon: "🏆",
     },
 ];
