@@ -1,0 +1,40 @@
+export const systems = [
+  { id: "home", name: "Solar System", color: "#ffd27a", starSize: 1.4, position: [0, 0, 0], tilt: 0.7,
+    planets: [
+      { name: "AWS Certified SA", size: 0.6, orbit: 3.4, color: "#7dd3fc" },
+      { name: "Full Stack Developer", size: 0.75, orbit: 4.8, color: "#86efac" },
+      { name: "Native App Developer", size: 0.65, orbit: 6.2, color: "#f9a8d4" },
+    ] },
+  { id: "skills", name: "Alpha Centauri", color: "#ffb86b", starSize: 1.2, position: [32, 6, -45], tilt: 0.8,
+    planets: [
+      { name: "Languages", size: 0.7, orbit: 3, color: "#7dd3fc" },
+      { name: "Frontend", size: 0.65, orbit: 4.2, color: "#f9a8d4" },
+      { name: "Backend & Data", size: 0.6, orbit: 5.4, color: "#86efac" },
+      { name: "Mobile", size: 0.5, orbit: 6.4, color: "#fde68a" },
+    ] },
+  { id: "experience", name: "TRAPPIST-1", color: "#ff6b4a", starSize: 0.9, position: [-28, -4, -95], tilt: 0.75,
+    planets: [
+      { name: "Mercari", size: 0.95, orbit: 3, color: "#ef4444" },
+      { name: "RNGPlay", size: 0.65, orbit: 4.4, color: "#a78bfa" },
+      { name: "Simpech", size: 0.6, orbit: 5.6, color: "#38bdf8" },
+      { name: "Rein Games", size: 0.55, orbit: 6.6, color: "#fb923c" },
+    ] },
+  { id: "projects", name: "Sirius", color: "#bcd6ff", starSize: 1.5, position: [36, 8, -145], tilt: 0.85,
+    planets: [
+      { name: "AWS CloudLearn", size: 0.6, orbit: 3.2, color: "#facc15" },
+      { name: "AskMe App", size: 0.5, orbit: 4.1, color: "#34d399" },
+      { name: "Predictive Dashboard", size: 0.55, orbit: 5, color: "#60a5fa" },
+      { name: "Leads Management", size: 0.5, orbit: 5.9, color: "#f472b6" },
+      { name: "Slot Machine", size: 0.45, orbit: 6.7, color: "#c084fc" },
+      { name: "Blockchain DKeeper", size: 0.5, orbit: 7.5, color: "#fb7185" },
+    ] },
+  { id: "highlights", name: "Vega", color: "#cfe0ff", starSize: 1.3, position: [-32, -2, -195], tilt: 0.7,
+    planets: [
+      { name: "4 Internships", size: 0.7, orbit: 3.2, color: "#fbbf24" },
+      { name: "AWS-SAA", size: 0.6, orbit: 4.4, color: "#fb923c" },
+      { name: "AI-900", size: 0.55, orbit: 5.4, color: "#38bdf8" },
+      { name: "Hackathon Top 10", size: 0.55, orbit: 6.4, color: "#a3e635" },
+    ] },
+  { id: "contact", name: "Kepler-186", color: "#ff9a5c", starSize: 1.1, position: [0, 10, -240], tilt: 0.65,
+    planets: [{ name: "Say hello", size: 0.9, orbit: 3.8, color: "#86efac" }] },
+];

@@ -616,3 +616,9 @@ nav.navbar .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon {
   letter-spacing: 0.5px;
   margin-top: 20px;
 }
+.scene-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+body { background: #02030a !important; }
+.App { position: relative; z-index: 1; }
+.App section { background: transparent !important; background-image: none !important; }
+.planet-label { color: #fff; font-size: 12px; letter-spacing: .08em; white-space: nowrap; text-shadow: 0 0 8px #000; }
+.star-label { color: #fff; font-size: 15px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap; text-shadow: 0 0 12px #000; }
