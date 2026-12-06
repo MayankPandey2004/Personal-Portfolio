@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import contactImg from "../assets/img/contact-img.svg";
 
-const WEB3FORMS_KEY = "YOUR_KEY_HERE"; // public by design
+const WEB3FORMS_KEY = "bd0d6d02-72df-43ed-bbdc-66028b8448b4"; // public by design
 
 const Contact = () => {
     const formInitialDetails = {
