@@ -4,6 +4,7 @@ import simpechLogo from "../assets/img/simpech-logo.png";
 import reingamesLogo from "../assets/img/reingames-logo.png";
 import "./Styles/WorkExperience.css";
 import { resetPointerEffects, updatePointerEffects } from "../utils/pointerEffects";
+import { useEffect, useRef } from "react";
 
 const experiences = [
   {
@@ -110,6 +111,33 @@ function TimelineEntry({ job, align, index }) {
 }
 
 export default function WorkExperience() {
+  const timelineRef = useRef(null);
+
+  useEffect(() => {
+    const timeline = timelineRef.current;
+    if (!timeline) return undefined;
+
+    let frame = null;
+    const updateTraveler = () => {
+      if (frame !== null) return;
+      frame = window.requestAnimationFrame(() => {
+        const bounds = timeline.getBoundingClientRect();
+        const travel = Math.min(1, Math.max(0, (window.innerHeight * 0.58 - bounds.top) / bounds.height));
+        timeline.style.setProperty("--timeline-travel", `${travel * 100}%`);
+        frame = null;
+      });
+    };
+
+    updateTraveler();
+    window.addEventListener("scroll", updateTraveler, { passive: true });
+    window.addEventListener("resize", updateTraveler);
+    return () => {
+      window.removeEventListener("scroll", updateTraveler);
+      window.removeEventListener("resize", updateTraveler);
+      if (frame !== null) window.cancelAnimationFrame(frame);
+    };
+  }, []);
+
   return (
     <section className="experience-section" id="experience">
       <div className="skills-background">
@@ -126,10 +154,12 @@ export default function WorkExperience() {
           </p>
         </div>
 
-        <div className="experience-timeline">
+        <div className="experience-timeline" ref={timelineRef}>
           <div className="timeline-rail" aria-hidden="true">
             <div className="timeline-rail-glow" />
             <div className="timeline-rail-line" />
+            <div className="timeline-rail-progress" />
+            <div className="timeline-traveler" />
           </div>
 
           <div className="timeline-entries">

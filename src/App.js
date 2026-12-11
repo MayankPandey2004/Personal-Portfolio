@@ -8,9 +8,11 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import Highlights from './components/Highlights';
 import WorkExperience from './components/WorkExperience';
+import ScrollJourney from './components/ScrollJourney';
 function App() {
   return (
     <div className="App">
+      <ScrollJourney />
       <NavBar/>
       <Banner/>
       <Skills/>

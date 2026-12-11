@@ -22,6 +22,47 @@
   box-sizing: border-box;
 }
 
+.App {
+  --journey-accent: #aa367c;
+  position: relative;
+  isolation: isolate;
+}
+
+.App::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--journey-accent) 10%, transparent), transparent 62%);
+  transition: background 1.2s ease;
+}
+
+.journey-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 3px;
+  z-index: 10001;
+  pointer-events: none;
+  background: rgba(255, 255, 255, .08);
+}
+
+.journey-progress span {
+  display: block;
+  width: var(--journey-progress, 0%);
+  height: 100%;
+  background: linear-gradient(90deg, #aa367c, var(--journey-accent), #8b5cf6);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--journey-accent) 75%, transparent);
+  transition: width .12s linear, background 1s ease;
+}
+
+body[data-journey-scene="home"] .App { --journey-accent: #aa367c; }
+body[data-journey-scene="skills"] .App { --journey-accent: #4a2fbd; }
+body[data-journey-scene="experience"] .App { --journey-accent: #c24183; }
+body[data-journey-scene="projects"] .App { --journey-accent: #7c3aed; }
+body[data-journey-scene="highlights"] .App { --journey-accent: #d9468b; }
+body[data-journey-scene="connect"] .App { --journey-accent: #6d4aff; }
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 75px;
@@ -576,6 +617,7 @@ nav.navbar .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .App::before, .journey-progress span { transition: none; }
   .banner img, .hero-object, .contact-art, .contact form button { animation: none; transition: none; }
   .hero-object, .contact-art { transform: none; }
 }
